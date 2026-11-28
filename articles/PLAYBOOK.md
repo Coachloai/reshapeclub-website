@@ -70,9 +70,12 @@ anything here.
    - `python3 -c "import json;json.load(open('articles/topics.json'))"` passes.
 7. **Publish**: commit to `main` with a message like
    `Articles: <new slug> (new) · <refreshed slug> (refreshed)` and push.
-   The site deploys from main on its own. Then fetch
-   `https://<domain>/articles/<slug>/` and confirm it returns 200 within ten
-   minutes; if it does not, say so in your final message, do not push again.
+   The site deploys from main on its own. The cloud session cannot reach our
+   own domains (network policy), so do NOT try to fetch the page: confirm the
+   publish by checking the repository's latest GitHub Actions run for your
+   commit (the GitHub tool, or `gh run list`) finished with success. A repo
+   with no workflow publishes straight from main; the push is the publish.
+   If the run failed, say so in your final message and do not push again.
 8. **Report** in your final message: the new article's URL and keyword, the
    refreshed article and what changed, and anything you chose not to publish
    and why.
