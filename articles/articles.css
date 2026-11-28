@@ -1,0 +1,49 @@
+/* Articles — self-contained, same palette as the site (index.html :root). */
+:root{--cream:#FAF7F2;--cream-2:#F0EBE3;--cream-3:#E5DFD5;--ink:#2A2724;--ink-2:#5A5550;--accent:#ED5C25;--accent-deep:#C84A18;--line:#E5DFD5;--mute:#B8B2A8;--radius:4px;--radius-lg:12px;--maxw:760px;--pad:clamp(20px,4vw,56px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body.art{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",Inter,system-ui,sans-serif;font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--accent-deep)}
+.art-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px var(--pad);border-bottom:1px solid var(--line);background:var(--cream)}
+.art-logo{display:inline-flex;align-items:center;gap:10px;font-family:Inter,sans-serif;font-weight:800;font-size:18px;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.logo-mark{width:12px;height:12px;border-radius:50%;background:var(--accent);display:inline-block}
+.art-nav-links{display:flex;gap:22px;font-family:Inter,sans-serif;font-size:14px;font-weight:600}
+.art-nav-links a{color:var(--ink-2);text-decoration:none}
+.art-nav-cta{font-family:Inter,sans-serif;font-size:14px;font-weight:700;color:#fff;background:var(--accent);padding:10px 16px;border-radius:var(--radius);text-decoration:none;white-space:nowrap}
+.art-main{max-width:var(--maxw);margin:0 auto;padding:40px var(--pad) 72px}
+.art-crumbs{font-size:14px;color:var(--ink-2);margin:0 0 20px}
+.art-crumbs a{color:inherit}
+.art-kicker{font-family:Inter,sans-serif;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-deep);margin:0 0 12px}
+.art-h1{font-family:Inter,sans-serif;font-weight:800;font-size:clamp(30px,5vw,46px);line-height:1.1;letter-spacing:-.025em;margin:0 0 18px}
+.art-meta{font-size:14px;color:var(--ink-2);margin:0 0 36px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.art-body h2{font-family:Inter,sans-serif;font-weight:800;font-size:clamp(22px,3vw,28px);letter-spacing:-.02em;line-height:1.2;margin:44px 0 12px}
+.art-body h3{font-family:Inter,sans-serif;font-weight:700;font-size:19px;margin:28px 0 8px}
+.art-body p{margin:0 0 18px}
+.art-body ul,.art-body ol{padding-left:22px;margin:0 0 18px}
+.art-body li{margin:0 0 8px}
+.art-body strong{font-weight:700}
+.art-body blockquote{margin:24px 0;padding:14px 20px;border-left:3px solid var(--accent);background:var(--cream-2);border-radius:0 var(--radius) var(--radius) 0;font-style:italic;color:var(--ink-2)}
+.art-body .art-callout{background:var(--cream-2);border:1px solid var(--line);border-radius:var(--radius-lg);padding:18px 22px;margin:28px 0}
+.art-body .art-faq h3{margin-top:22px}
+.art-cta{margin:56px 0 0;padding:30px;border-radius:var(--radius-lg);background:var(--ink);color:var(--cream)}
+.art-cta h2{font-family:Inter,sans-serif;font-weight:800;font-size:24px;letter-spacing:-.02em;margin:0 0 10px}
+.art-cta p{margin:0 0 18px;color:rgba(250,247,242,.85)}
+.art-cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.art-btn{display:inline-block;font-family:Inter,sans-serif;font-weight:700;font-size:15px;padding:12px 18px;border-radius:var(--radius);background:var(--accent);color:#fff;text-decoration:none}
+.art-btn-ghost{background:transparent;border:1px solid rgba(250,247,242,.4);color:var(--cream)}
+.art-related{margin-top:48px}
+.art-related h2{font-family:Inter,sans-serif;font-weight:800;font-size:20px;margin:0 0 12px}
+.art-related ul{list-style:none;padding:0;margin:0}
+.art-related li{padding:12px 0;border-top:1px solid var(--line)}
+.art-related a{text-decoration:none;font-weight:600;color:var(--ink)}
+.art-related small{display:block;color:var(--ink-2);font-size:14px;margin-top:2px}
+.art-foot{border-top:1px solid var(--line);padding:30px var(--pad) 50px;font-size:14px;color:var(--ink-2);max-width:var(--maxw);margin:0 auto}
+.art-foot a{color:inherit}
+.art-disclaimer{font-size:13px;color:var(--mute)}
+.art-list{list-style:none;padding:0;margin:0}
+.art-list li{padding:22px 0;border-top:1px solid var(--line)}
+.art-list a{text-decoration:none;color:var(--ink)}
+.art-list h2{font-family:Inter,sans-serif;font-weight:800;font-size:22px;letter-spacing:-.02em;margin:0 0 6px;line-height:1.2}
+.art-list p{margin:0;color:var(--ink-2)}
+.art-list small{display:block;color:var(--mute);font-size:13px;margin-top:8px}
+@media (max-width:640px){.art-nav-links{display:none}}

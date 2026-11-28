@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard.html
+Disallow: /consult-console.html
+Disallow: /consults-dashboard.html
+Disallow: /assessments-dashboard.html
+Disallow: /onboarding-console.html
+Disallow: /renewal-console.html
+Disallow: /api/
+
+Sitemap: https://reshapeclub.com/sitemap.xml
