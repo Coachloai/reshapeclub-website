@@ -1,5 +1,22 @@
 [
   {
+    "slug": "how-to-reduce-visceral-fat",
+    "title": "How do I reduce visceral fat?",
+    "primary_keyword": "how to reduce visceral fat",
+    "secondary_keywords": [
+      "visceral fat rating",
+      "healthy visceral fat level",
+      "waist to height ratio",
+      "visceral fat after 40",
+      "lose visceral fat without losing weight"
+    ],
+    "audience": "men and women 38–55, Suffolk and Essex",
+    "published": "2026-11-28",
+    "updated": "2026-11-28",
+    "status": "live",
+    "refresh_note": "New 28 Nov 2026. Top UK results are pharmacy and scale-maker pages with conflicting rating cut-offs; this says plainly the rating is machine-specific, gives the NICE waist-to-height check, and the levers."
+  },
+  {
     "slug": "why-cant-i-lose-weight-after-40",
     "title": "Why can't I lose weight after 40?",
     "primary_keyword": "why can't I lose weight after 40",
@@ -14,6 +31,6 @@
     "published": "2026-11-28",
     "updated": "2026-11-28",
     "status": "live",
-    "refresh_note": "Seed article written by hand as the voice reference (28 Nov 2026)."
+    "refresh_note": "Seed article written by hand as the voice reference (28 Nov 2026). 28 Nov 2026: 'Read next' placeholder replaced with a link to how-to-reduce-visceral-fat; body unchanged (published today, nothing out of date)."
   }
 ]
