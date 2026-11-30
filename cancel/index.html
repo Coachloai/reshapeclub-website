@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cancel Booking — ReShape</title>
+<title>Change Your Booking — ReShape</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -37,130 +37,21 @@ body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:17
 .msg-ok{background:rgba(46,204,113,0.1);color:#27ae60;border:1px solid rgba(46,204,113,0.2)}
 .msg-err{background:rgba(231,76,60,0.1);color:#c0392b;border:1px solid rgba(231,76,60,0.2)}
 #loading{color:var(--text3);font-size:14px}
-#cancelled-view{display:none}
+.btn-wa{background:#25D366;color:#fff;text-decoration:none}
+.btn-wa:hover{background:#1EBE5A}
 </style>
 </head>
 <body>
 <nav class="nav"><div class="nav-logo">Re<span>Shape</span></div></nav>
 <div class="page">
-  <div class="card" id="cancel-card">
-    <div id="loading">Loading booking details...</div>
-    <div id="booking-view" style="display:none">
-      <h1>Cancel Your Booking?</h1>
-      <p>Are you sure you want to cancel your consultation?</p>
-      <div class="detail" id="booking-detail"></div>
-      <div id="cancel-msg"></div>
-      <button class="btn btn-cancel" id="cancel-btn" onclick="cancelBooking()">Yes, Cancel My Booking</button>
-      <button class="btn btn-back" onclick="window.location.href='/'">No, Keep My Booking</button>
-    </div>
-    <div id="cancelled-view">
-      <h1>Booking Cancelled</h1>
-      <p>Your consultation has been cancelled. If you change your mind, you can always rebook.</p>
-      <a href="/booking/" class="btn btn-back" style="text-decoration:none;display:inline-flex">Book Again</a>
-    </div>
-    <div id="error-view" style="display:none">
-      <h1>Link Invalid</h1>
-      <p>This cancellation link is invalid or has already been used. If you need help, please message us.</p>
-    </div>
+  <!-- Prospects cannot cancel or move a consult online any more (owner, 30 Nov 2026).
+       Old emails still link here, so this page sends them to the team on WhatsApp. -->
+  <div class="card">
+    <h1>Need to change your visit?</h1>
+    <p>Message us on WhatsApp and we'll move or cancel your consultation for you.</p>
+    <a class="btn btn-wa" href="https://wa.me/447359322352?text=Hi%20ReShape%2C%20I%20need%20to%20change%20my%20consultation%20booking." target="_blank" rel="noopener">Message us on WhatsApp</a>
+    <a href="/" class="btn btn-back" style="text-decoration:none">Keep my booking</a>
   </div>
 </div>
-
-<script>
-window.__apiBase = 'https://api.reshape.fit/website';
-window.__api = async function(path, opts) {
-  var url = window.__apiBase + path;
-  var res = await fetch(url, Object.assign({ headers: { 'Content-Type': 'application/json' } }, opts || {}));
-  return res.json();
-};
-</script>
-<script src="../api/supabase-shim.js?v=1"></script>
-<script src="../api/config.js?v=2"></script>
-<script src="../api/automations.js?v=16"></script>
-<script>
-
-var __booking = null;
-
-(async function init() {
-  var qs = new URLSearchParams(window.location.search);
-  var id = qs.get('id');
-  var token = qs.get('token');
-  if (!id || !token) { showError(); return; }
-
-  try {
-    var res = await window.__api('/bookings/' + id + '?token=' + encodeURIComponent(token));
-    if (!res || !res.booking) { showError(); return; }
-    var b = res.booking;
-    if (b.status === 'cancelled') {
-      document.getElementById('loading').style.display = 'none';
-      document.getElementById('cancelled-view').style.display = 'block';
-      return;
-    }
-    __booking = b;
-    var slot = b.booking_slots || {};
-    var dateStr = slot.date ? new Date(slot.date + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) : '-';
-    var timeStr = slot.start_time ? slot.start_time.substring(0, 5) + ' - ' + slot.end_time.substring(0, 5) : '-';
-    document.getElementById('booking-detail').innerHTML =
-      '<div class="detail-row"><span>Name</span><span>' + (b.first_name || '') + ' ' + (b.last_name || '') + '</span></div>' +
-      '<div class="detail-row"><span>Date</span><span>' + dateStr + '</span></div>' +
-      '<div class="detail-row"><span>Time</span><span>' + timeStr + '</span></div>' +
-      '<div class="detail-row"><span>Location</span><span>' + (b.location || '') + '</span></div>';
-    document.getElementById('loading').style.display = 'none';
-    document.getElementById('booking-view').style.display = 'block';
-  } catch (e) {
-    console.error(e);
-    showError();
-  }
-})();
-
-function showError() {
-  document.getElementById('loading').style.display = 'none';
-  document.getElementById('error-view').style.display = 'block';
-}
-
-async function cancelBooking() {
-  if (!__booking) return;
-  var btn = document.getElementById('cancel-btn');
-  btn.disabled = true;
-  btn.textContent = 'Cancelling...';
-
-  try {
-    // Cancel via API (handles status update, slot release, and message cancellation)
-    var res = await window.__api('/bookings/' + __booking.id + '/cancel', {
-      method: 'POST',
-      body: JSON.stringify({ confirm_token: __booking.confirm_token })
-    });
-    if (res.error) throw new Error(res.error);
-
-    // Delete calendar event (browser-side via automations.js)
-    var cancelledBooking = res.booking || __booking;
-    if (typeof deleteCalendarEvent === 'function' && (cancelledBooking.calendar_event_id || cancelledBooking.calendar_event_url)) {
-      try { await deleteCalendarEvent(cancelledBooking); } catch (e) { console.warn('Calendar delete failed:', e); }
-    }
-
-    // Queue cancellation sequence
-    var lead = { first_name: __booking.first_name, last_name: __booking.last_name, email: __booking.email, phone: __booking.phone };
-    var slot = __booking.booking_slots || {};
-    var bookingCtx = { location: __booking.location, date: slot.date, time: slot.start_time ? slot.start_time.substring(0, 5) : '' };
-    if (typeof queueSequence === 'function') {
-      try { await queueSequence('consultation_cancelled', lead, bookingCtx, window.__supabaseClient); } catch (e) { console.warn('Cancel sequence failed:', e); }
-    }
-
-    // Team notification
-    if (typeof notifyTeamBookingEvent === 'function') {
-      var dateStr = slot.date ? new Date(slot.date + 'T00:00:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) : '';
-      try {
-        await notifyTeamBookingEvent('cancelled', lead, { date: dateStr, time: bookingCtx.time, location: bookingCtx.location }, null);
-      } catch (e) { console.warn('Team notify failed:', e); }
-    }
-
-    document.getElementById('booking-view').style.display = 'none';
-    document.getElementById('cancelled-view').style.display = 'block';
-  } catch (e) {
-    document.getElementById('cancel-msg').innerHTML = '<div class="msg msg-err">Something went wrong: ' + e.message + '</div>';
-    btn.disabled = false;
-    btn.textContent = 'Yes, Cancel My Booking';
-  }
-}
-</script>
 </body>
 </html>

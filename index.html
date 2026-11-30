@@ -2275,7 +2275,7 @@ function setBookingBtnState(ready) {
   if (!btn) return;
   btn.disabled = !ready;
   btn.textContent = ready
-    ? (typeof __rescheduleCtx !== 'undefined' && __rescheduleCtx ? 'Reschedule My Visit' : 'Book My Visit')
+    ? 'Book My Visit'
     : 'Select a time to continue';
 }
 
@@ -2422,7 +2422,7 @@ async function confirmBooking() {
         document.getElementById('bookingDone').style.display = 'block';
         document.getElementById('bookingDoneDetail').innerHTML =
           '<div class="booking-done-row"><span>You already have a booking</span></div>' +
-          '<div style="text-align:center;margin-top:12px"><a href="/booking/?reschedule=' + (res.existing_id||'') + '&token=' + (res.confirm_token||'') + '" style="color:#ED5C25;font-weight:700;font-size:14px">Need to reschedule? Click here →</a></div>';
+          '<div style="text-align:center;margin-top:12px"><a href="https://wa.me/447359322352?text=Hi%20ReShape%2C%20I%20need%20to%20change%20my%20consultation%20booking." target="_blank" rel="noopener" style="color:#25D366;font-weight:700;font-size:14px">Need to change or cancel? Message us on WhatsApp →</a></div>';
         _bookingInFlight = false;
         return;
       }
@@ -2501,7 +2501,7 @@ function skipBooking() {
 </script>
 
 <script src="api/config.js?v=2"></script>
-<script src="api/automations.js?v=16"></script>
+<script src="api/automations.js?v=17"></script>
 <script>
 /* ReShape API client — bookings and leads go to the Method API, which is what
    the acquisition dashboard reads. The old project only ever fed the retired

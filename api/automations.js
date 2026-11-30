@@ -622,7 +622,7 @@ var SEQUENCES = {
         '<p style="margin:4px 0"><strong>Location:</strong> ' + (booking.location || '') + '</p></div>' +
         '<p>Wear something comfortable. We\'ll handle the rest.</p>' +
         '<p style="margin-top:16px;font-size:14px;color:rgba(255,255,255,0.5)">A calendar invite (.ics) is attached to this email.</p>' +
-        (booking.id && booking.confirm_token ? '<p style="margin-top:12px;font-size:12px;color:rgba(255,255,255,0.3)">Need to cancel? <a href="https://reshape.fit/cancel?id=' + encodeURIComponent(booking.id) + '&token=' + encodeURIComponent(booking.confirm_token) + '" style="color:rgba(255,255,255,0.4);text-decoration:underline">Cancel booking</a></p>' : ''),
+        '<p style="margin-top:12px;font-size:12px;color:rgba(255,255,255,0.3)">Need to change or cancel? <a href="https://wa.me/447359322352?text=Hi%20ReShape%2C%20I%20need%20to%20change%20my%20consultation%20booking." style="color:rgba(255,255,255,0.4);text-decoration:underline">Message us on WhatsApp</a></p>',
         '', ''
       ); }
     },
@@ -728,7 +728,7 @@ function replaceVars(text, lead, booking) {
     confirm_url:   resultsUrl,                    // legacy alias (was /confirm — renamed to /results)
     confirm_id:    b.id || '',
     confirm_token: b.confirm_token || '',
-    cancel_url:    (b.id && b.confirm_token) ? 'https://reshape.fit/cancel?id=' + encodeURIComponent(b.id) + '&token=' + encodeURIComponent(b.confirm_token) : '',
+    cancel_url:    'https://wa.me/447359322352?text=Hi%20ReShape%2C%20I%20need%20to%20change%20my%20consultation%20booking.', // no self-service cancel (30 Nov 2026): the team's WhatsApp
     address:       meta.address || '',
     maps_url:      meta.mapsUrl || ''
   };

@@ -207,10 +207,6 @@
     });
   }
 
-  function reschedule(){
-    var url = '/booking/?reschedule=' + encodeURIComponent(state.bookingId) + '&token=' + encodeURIComponent(state.confirmToken);
-    window.location.href = url;
-  }
 
   // Preview mode — lets us view the page without a real booking row.
   // Usage: ?preview=1 (form state) or ?preview=success (success state).
@@ -289,9 +285,6 @@
         show('state-success');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
-      $('#reschedule-btn').addEventListener('click', function(){
-        alert('Reschedule (preview mode — no redirect).');
-      });
       if (mode === 'success'){
         show('state-success');
       } else {
@@ -325,7 +318,6 @@
         renderHero();
         renderGallery();
         $('#submit-btn').addEventListener('click', submit);
-        $('#reschedule-btn').addEventListener('click', reschedule);
         // If already confirmed, drop straight into success.
         if (state.booking && state.booking.confirmed_at){
           show('state-success');

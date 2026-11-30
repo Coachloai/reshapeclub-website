@@ -89,6 +89,8 @@
   .btn-primary:disabled { background:var(--muted); cursor:not-allowed; }
   .btn-link { background:none; border:none; color:var(--body); font-size:.875rem; text-decoration:underline; cursor:pointer; padding:.5rem; font-family:inherit; }
   .btn-link:hover { color:var(--terracotta); }
+  .btn-wa { display:block; text-align:center; background:#25D366; color:#fff; text-decoration:none; font-weight:700; font-size:.95rem; padding:.85rem 1rem; border-radius:12px; margin-top:.5rem; }
+  .btn-wa:hover { background:#1EBE5A; }
 
   .state { text-align:center; padding:5rem 1.5rem; }
   .state h2 { font-family:'Fraunces',serif; font-size:2rem; color:var(--charcoal); font-weight:400; margin-bottom:.75rem; }
@@ -165,7 +167,7 @@
 
     <div class="actions">
       <button id="submit-btn" class="btn-primary">Confirm — see you <span id="btn-day">soon</span></button>
-      <button id="reschedule-btn" class="btn-link">Need to move it? Pick a different time</button>
+      <a id="reschedule-btn" class="btn-wa" href="https://wa.me/447359322352?text=Hi%20ReShape%2C%20I%20need%20to%20change%20my%20consultation%20booking." target="_blank" rel="noopener">Need to change it? Message us on WhatsApp</a>
     </div>
 
     <p class="disclaimer">The ReShape Assessment is a screening tool that maps symptom patterns. It is not a medical diagnostic.</p>
