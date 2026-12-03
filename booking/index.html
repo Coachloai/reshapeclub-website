@@ -152,10 +152,11 @@ footer{padding:20px;text-align:center;font-size:12px;color:var(--text4);border-t
     <div class="existing-booking" id="existingBooking" style="display:none">
       <div class="booking-done-icon">&#128197;</div>
       <h3>You're Already Booked!</h3>
-      <p>You already have a consult scheduled. Here are your details:</p>
+      <p id="existingBookingIntro">You already have a consult scheduled. Here are your details:</p>
       <div class="booking-done-detail" id="existingBookingDetail"></div>
+      <p>Need to change or cancel it? Message us on WhatsApp and we'll sort it for you.</p>
       <div class="existing-booking-actions">
-        <button class="booking-confirm-btn" onclick="startReschedule()">Reschedule My Visit</button>
+        <a class="booking-confirm-btn" id="existingBookingWhatsApp" href="https://wa.me/447359322352?text=Hi%20ReShape%2C%20I%20need%20to%20change%20my%20consultation%20booking." target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;background:#25D366;color:#fff">Message us on WhatsApp</a>
         <button class="btn-secondary" onclick="window.location.href='https://reshape.fit'">Back to Home</button>
       </div>
     </div>
@@ -182,7 +183,7 @@ window.__api = async function(path, opts) {
 </script>
 <script src="../api/supabase-shim.js?v=1"></script>
 <script src="../api/config.js?v=2"></script>
-<script src="../api/automations.js?v=16"></script>
+<script src="../api/automations.js?v=17"></script>
 <script>
 
 /* ── Booking Calendar ── */
@@ -191,30 +192,18 @@ var __selectedSlotId = null;
 var __selectedLoc = null;
 var __selectedDate = null;
 var __bookingWeekOffset = 0;
-var __rescheduleCtx = null; // populated if we're on a /booking/?reschedule=...&token=... URL
+// Prospects cannot move or cancel a visit online (owner, 30 Nov 2026): the team does
+// it over WhatsApp. Old emails still carry /booking/?reschedule=...&token=... links;
+// those land on the WhatsApp screen below instead of a reschedule form.
 function __localDate(dt) { return dt.getFullYear() + '-' + String(dt.getMonth()+1).padStart(2,'0') + '-' + String(dt.getDate()).padStart(2,'0'); }
 function __escAttr(s){ return String(s||'').replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]); }); }
 
-// Init: handle reschedule URL params, then auto-select location.
+// Init: an old reschedule link goes to the WhatsApp screen; otherwise auto-select location.
 (async function initBookingPage(){
   var qs = new URLSearchParams(window.location.search);
-  var rId = qs.get('reschedule');
-  var rTok = qs.get('token');
-  if (rId && rTok) {
-    try {
-      var bRes = await window.__api('/bookings/' + rId + '?token=' + encodeURIComponent(rTok));
-      var b = bRes && bRes.booking;
-      if (b) {
-        __rescheduleCtx = b;
-        // Flatten the slot join — API returns booking_slots as the joined object
-        if (b.booking_slots) __rescheduleCtx.booking_slots = b.booking_slots;
-        prefillRescheduleForm(b);
-      }
-    } catch (e) { console.warn('Reschedule lookup failed:', e); }
-    if (__rescheduleCtx && __rescheduleCtx.locked_location) __applyLocationLock(__rescheduleCtx.locked_location);
-  }
+  if (qs.get('reschedule')) { showContactUs(); return; }
   // Pre-fill from /apply page params
-  if (!__rescheduleCtx) {
+  {
     var pfn = qs.get('fn'), pln = qs.get('ln'), pem = qs.get('email'), pph = qs.get('phone');
     if (pfn) document.getElementById('bk-fname').value = pfn;
     if (pln) document.getElementById('bk-lname').value = pln;
@@ -222,21 +211,19 @@ function __escAttr(s){ return String(s||'').replace(/[&<>"']/g, function(c){ ret
     if (pph) document.getElementById('bk-phone').value = pph;
   }
   // Check for existing booking if email was pre-filled
-  if (!__rescheduleCtx) {
+  {
     var prefillEmail = document.getElementById('bk-email').value.trim();
     if (prefillEmail) await checkExistingBooking(prefillEmail);
   }
   // Email blur check for manually-typed emails
   document.getElementById('bk-email').addEventListener('blur', async function() {
-    if (__rescheduleCtx) return; // already in reschedule mode
     var em = this.value.trim();
     if (em && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) await checkExistingBooking(em);
   });
   var qsLoc = qs.get('loc');
-  selectBookingLoc((__rescheduleCtx && (__rescheduleCtx.locked_location || __rescheduleCtx.location)) || qsLoc || 'Ipswich');
+  selectBookingLoc(qsLoc || 'Ipswich');
   // If loc param passed, hide location toggle (single-location funnel)
   if (qsLoc) document.getElementById('bookingLocToggle').style.display = 'none';
-  if (__rescheduleCtx && __rescheduleCtx.locked_location) __applyLocationLock(__rescheduleCtx.locked_location);
 })();
 
 var __existingBooking = null;
@@ -262,14 +249,16 @@ function showExistingBooking(b) {
   document.getElementById('existingBooking').style.display = '';
 }
 
-function startReschedule() {
-  if (!__existingBooking) return;
-  __rescheduleCtx = __existingBooking;
-  document.getElementById('existingBooking').style.display = 'none';
-  document.getElementById('bookingWrap').style.display = '';
-  prefillRescheduleForm(__existingBooking);
-  selectBookingLoc(__existingBooking.locked_location || __existingBooking.location || 'Ipswich');
-  if (__existingBooking.locked_location) __applyLocationLock(__existingBooking.locked_location);
+// The "already booked" screen without booking details: for an old reschedule link.
+function showContactUs() {
+  var intro = document.getElementById('existingBookingIntro');
+  if (intro) intro.textContent = 'Want to change your visit?';
+  var h = document.querySelector('#existingBooking h3');
+  if (h) h.textContent = 'Need a different time?';
+  var detail = document.getElementById('existingBookingDetail');
+  if (detail) detail.style.display = 'none';
+  document.getElementById('bookingWrap').style.display = 'none';
+  document.getElementById('existingBooking').style.display = '';
 }
 
 // Some offers (the Metabolic Reset) run at one studio only. The API tells us via
@@ -286,27 +275,6 @@ function __applyLocationLock(loc) {
   if (typeof selectBookingLoc === 'function' && __selectedLoc !== loc) selectBookingLoc(loc);
 }
 
-function prefillRescheduleForm(b) {
-  document.getElementById('bk-fname').value = b.first_name || '';
-  document.getElementById('bk-lname').value = b.last_name || '';
-  document.getElementById('bk-email').value = b.email || '';
-  document.getElementById('bk-phone').value = b.phone || '';
-  ['bk-fname','bk-lname','bk-email','bk-phone'].forEach(function(id){
-    var el = document.getElementById(id);
-    if (el) { el.readOnly = true; el.style.opacity = '0.7'; }
-  });
-  var slot = b.booking_slots || {};
-  var dateLabel = slot.date ? new Date(slot.date + 'T00:00:00').toLocaleDateString('en-GB', { weekday:'long', day:'numeric', month:'long' }) : '';
-  var timeLabel = slot.start_time ? slot.start_time.substring(0,5) : '';
-  var hdr = document.querySelector('.booking-header');
-  if (hdr) {
-    var h = hdr.querySelector('h3'); if (h) h.textContent = 'Reschedule Your Visit';
-    var p = hdr.querySelector('p');
-    if (p) p.innerHTML = 'Currently booked for <strong>' + __escAttr(dateLabel + (timeLabel ? ' at ' + timeLabel : '')) + '</strong>. Pick a new time below.';
-  }
-  var btn = document.getElementById('bookingConfirmBtn');
-  if (btn) btn.textContent = 'Reschedule My Visit';
-}
 
 /* The confirm button is disabled until a time is picked. A disabled button
    swallows the click silently, so the label has to say what it is waiting for
@@ -316,7 +284,7 @@ function setBookingBtnState(ready) {
   if (!btn) return;
   btn.disabled = !ready;
   btn.textContent = ready
-    ? (typeof __rescheduleCtx !== 'undefined' && __rescheduleCtx ? 'Reschedule My Visit' : 'Book My Visit')
+    ? 'Book My Visit'
     : 'Select a time to continue';
 }
 
@@ -546,8 +514,8 @@ async function confirmBooking() {
   // Clear error highlights
   ['bk-fname','bk-lname','bk-email','bk-phone'].forEach(function(id) { document.getElementById(id).style.borderColor = ''; });
   btn.disabled = true; btn.textContent = 'Checking...';
-  // Safety net: block duplicate booking at confirmation time (unless reschedule mode)
-  if (!__rescheduleCtx) {
+  // Safety net: block duplicate booking at confirmation time
+  {
     try {
       var dupRes = await window.__api('/bookings/check-existing?email=' + encodeURIComponent(email.toLowerCase()));
       var dup = dupRes && dupRes.booking;
@@ -576,60 +544,25 @@ async function confirmBooking() {
     var __claimRes = await window.__api('/slots/' + __selectedSlotId + '/claim', { method: 'POST' });
     if (!__claimRes.claimed) {
       alert('Sorry, this slot was just taken. Please pick another time.');
-      btn.disabled = false; btn.textContent = __rescheduleCtx ? 'Reschedule My Visit' : 'Book My Visit';
+      btn.disabled = false; btn.textContent = 'Book My Visit';
       await loadBookingSlots(__selectedLoc);
       return;
     }
     // Use the real slot_id returned by the claim (virtual slots get materialized server-side)
     var __realSlotId = __claimRes.slot_id || __selectedSlotId;
 
-    if (__rescheduleCtx) {
-      // Re-fetch calendar fields fresh
-      try {
-        var __freshCal = await window.__api('/bookings/' + __rescheduleCtx.id + '?token=' + encodeURIComponent(__rescheduleCtx.confirm_token));
-        if (__freshCal && __freshCal.booking) {
-          __rescheduleCtx.calendar_event_id = __freshCal.booking.calendar_event_id;
-          __rescheduleCtx.calendar_event_url = __freshCal.booking.calendar_event_url;
-          __rescheduleCtx.calendar_provider = __freshCal.booking.calendar_provider;
-        }
-      } catch (e) { console.warn('Fresh calendar ref fetch failed:', e); }
-      // Delete old calendar event before creating new one
-      if (typeof deleteCalendarEvent === 'function' && (__rescheduleCtx.calendar_event_id || __rescheduleCtx.calendar_event_url)) {
-        try { await deleteCalendarEvent(__rescheduleCtx); } catch (e) { console.warn('Old calendar event delete failed:', e); }
-      }
-      // Update booking via API
-      var __updRes = await window.__api('/bookings/' + __rescheduleCtx.id, {
-        method: 'PUT',
-        body: JSON.stringify({
-          slot_id: __realSlotId,
-          location: __selectedLoc,
-          status: 'confirmed',
-          clear_calendar: true,
-          confirm_token: __rescheduleCtx.confirm_token
-        })
-      });
-      if (__updRes && __updRes.error) throw new Error(__updRes.error);
-      __bookRow = (__updRes && __updRes.booking) || {};
-      // Old slot released by the API
-      // Cancel pending messages
-      await window.__api('/messages/cancel', {
-        method: 'POST',
-        body: JSON.stringify({ email: email, sequence: 'booking_confirmed' })
-      });
-    } else {
-      // New booking — insert via API.
-      var __bookRes = await window.__api('/bookings', {
-        method: 'POST',
-        body: JSON.stringify({
-          slot_id: __realSlotId, first_name: fname, last_name: lname,
-          email: email, phone: phone, location: __selectedLoc,
-          funnel: 'ReShape Club',
-          pre_claimed: true
-        })
-      });
-      if (__bookRes.error) throw new Error(__bookRes.error);
-      __bookRow = (__bookRes && __bookRes.booking) || {};
-    }
+    // New booking — insert via API.
+    var __bookRes = await window.__api('/bookings', {
+      method: 'POST',
+      body: JSON.stringify({
+        slot_id: __realSlotId, first_name: fname, last_name: lname,
+        email: email, phone: phone, location: __selectedLoc,
+        funnel: 'ReShape Club',
+        pre_claimed: true
+      })
+    });
+    if (__bookRes.error) throw new Error(__bookRes.error);
+    __bookRow = (__bookRes && __bookRes.booking) || {};
     // Backfill location on the lead row
     try {
       await window.__api('/leads/backfill-location', {
@@ -664,17 +597,6 @@ async function confirmBooking() {
     if (typeof queueSequence === 'function') {
       queueSequence('booking_confirmed', lead, bookingData, window.__supabaseClient);
     }
-    // Team notification — reschedule only (new bookings already get a sequence-driven email).
-    if (__rescheduleCtx && typeof notifyTeamBookingEvent === 'function') {
-      var __oldSlot = __rescheduleCtx.booking_slots || {};
-      var __oldDate = __oldSlot.date ? new Date(__oldSlot.date + 'T00:00:00').toLocaleDateString('en-GB', { weekday:'long', day:'numeric', month:'long' }) : '';
-      var __oldTime = __oldSlot.start_time ? __oldSlot.start_time.substring(0,5) : '';
-      try {
-        notifyTeamBookingEvent('rescheduled', lead,
-          { date: __oldDate, time: __oldTime, location: __rescheduleCtx.location },
-          { date: dateStr, time: timeStr, location: __selectedLoc });
-      } catch (e) { console.warn('Team notify failed:', e); }
-    }
   } catch (e) {
     console.error('Booking error:', e);
     // Release the slot we claimed since the booking failed
@@ -690,7 +612,7 @@ async function confirmBooking() {
         var again = await window.__api('/bookings/check-existing?email=' + encodeURIComponent(email.toLowerCase()));
         if (again && again.booking) { __existingBooking = again.booking; showExistingBooking(again.booking); return; }
       } catch (_) {}
-      alert('You already have a visit booked. Check your email for the confirmation, or use the link in it to reschedule.');
+      alert('You already have a visit booked. Check your email for the confirmation. To change it, message us on WhatsApp.');
       return;
     }
     alert(msg

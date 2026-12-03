@@ -462,7 +462,7 @@
         var dTime = dSlot.start_time ? dSlot.start_time.substring(0,5) : '';
         btn.textContent = 'Already booked';
         $('#cal-times-label').textContent = "You're already booked for " + dDate + ' at ' + dTime + ' in ' + (dup.location || '') + '.';
-        $('#cal-times').innerHTML = '<div style="text-align:center;margin-top:12px"><a href="/booking/?reschedule=' + dup.id + '&token=' + (dup.confirm_token||'') + '" style="color:#ED5C25;font-weight:700;font-size:14px">Need to reschedule? Click here →</a></div>';
+        $('#cal-times').innerHTML = '<div style="text-align:center;margin-top:12px"><a href="https://wa.me/447359322352?text=Hi%20ReShape%2C%20I%20need%20to%20change%20my%20consultation%20booking." target="_blank" rel="noopener" style="color:#25D366;font-weight:700;font-size:14px">Need to change or cancel? Message us on WhatsApp →</a></div>';
         return;
       }
     } catch(e) { /* proceed if check fails */ }
