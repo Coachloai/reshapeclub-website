@@ -1,5 +1,22 @@
 [
   {
+    "slug": "strength-training-over-40",
+    "title": "How often should I do strength training over 40?",
+    "primary_keyword": "strength training over 40",
+    "secondary_keywords": [
+      "how many times a week should I strength train",
+      "strength training for beginners over 40",
+      "is it too late to start lifting weights",
+      "weights or cardio over 40",
+      "strength training twice a week enough"
+    ],
+    "audience": "men and women 38–55, Suffolk and Essex",
+    "published": "2026-12-07",
+    "updated": "2026-12-07",
+    "status": "live",
+    "refresh_note": "New 7 Dec 2026. Top UK results are gym and fitness-app blogs that stop at the NHS '2 days a week'; this says plainly that 2 is the health minimum and 3–4 is what changes body composition, plus recovery and why the scale lags."
+  },
+  {
     "slug": "how-to-lose-menopause-belly-fat",
     "title": "How do I lose menopause belly fat?",
     "primary_keyword": "how to lose menopause belly fat",
@@ -46,8 +63,8 @@
     ],
     "audience": "men and women 38–55, Suffolk and Essex",
     "published": "2026-11-28",
-    "updated": "2026-11-28",
+    "updated": "2026-12-07",
     "status": "live",
-    "refresh_note": "Seed article written by hand as the voice reference (28 Nov 2026). 28 Nov 2026: 'Read next' placeholder replaced with a link to how-to-reduce-visceral-fat; body unchanged (published today, nothing out of date)."
+    "refresh_note": "Seed article written by hand as the voice reference (28 Nov 2026). 28 Nov 2026: 'Read next' placeholder replaced with a link to how-to-reduce-visceral-fat; body unchanged (published today, nothing out of date). 7 Dec 2026: body links added to how-to-lose-menopause-belly-fat (perimenopause point) and strength-training-over-40 (muscle section); strength article added to 'Read next'; visible Updated date bumped."
   }
 ]
