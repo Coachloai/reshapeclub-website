@@ -1,5 +1,22 @@
 [
   {
+    "slug": "what-is-metabolic-age",
+    "title": "What does metabolic age mean?",
+    "primary_keyword": "metabolic age",
+    "secondary_keywords": [
+      "what is metabolic age",
+      "what is a good metabolic age",
+      "how to lower metabolic age",
+      "metabolic age higher than real age",
+      "is metabolic age accurate"
+    ],
+    "audience": "men and women 38–55, Suffolk and Essex",
+    "published": "2026-12-14",
+    "updated": "2026-12-14",
+    "status": "live",
+    "refresh_note": "New 14 Dec 2026. Top UK results are magazines, pharmacies and US health sites that treat the number as a health score; this says plainly it's a machine-specific estimate driven by muscle versus fat, that crash dieting can push it up, and to read the trend on the same machine."
+  },
+  {
     "slug": "strength-training-over-40",
     "title": "How often should I do strength training over 40?",
     "primary_keyword": "strength training over 40",
@@ -46,9 +63,9 @@
     ],
     "audience": "men and women 38–55, Suffolk and Essex",
     "published": "2026-11-28",
-    "updated": "2026-11-28",
+    "updated": "2026-12-14",
     "status": "live",
-    "refresh_note": "New 28 Nov 2026. Top UK results are pharmacy and scale-maker pages with conflicting rating cut-offs; this says plainly the rating is machine-specific, gives the NICE waist-to-height check, and the levers."
+    "refresh_note": "New 28 Nov 2026. Top UK results are pharmacy and scale-maker pages with conflicting rating cut-offs; this says plainly the rating is machine-specific, gives the NICE waist-to-height check, and the levers. 14 Dec 2026: re-searched — top UK results unchanged (pharmacy and scale-maker pages), nothing out of date; body links added to what-is-metabolic-age (scan section) and strength-training-over-40 (lifting lever); both added to 'Read next'; visible Updated date bumped."
   },
   {
     "slug": "why-cant-i-lose-weight-after-40",
